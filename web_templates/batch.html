@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Batch {{ batch.id }} - {{ batch.product_name }}</title>
+  </head>
+  <body>
+    <h1>{{ batch.product_name }} ({{ batch.product_id }})</h1>
+    <p>Category: {{ batch.category }} | Avg Rating: {{ batch.avg_rating }}</p>
+
+    <h2>Reviews</h2>
+    <pre style="white-space: pre-wrap; border:1px solid #ccc; padding:8px">{{ batch.reviews_text }}</pre>
+
+    <h3>Actions</h3>
+    <form action="/batch/{{ batch.id }}/summarize" method="post">
+      <label>Max reviews to include: <input name="max_reviews" value="5"/></label>
+      <button type="submit">Summarize & Evaluate</button>
+    </form>
+
+    <h2>Drafts</h2>
+    <ul>
+    {% for d in drafts %}
+      <li><a href="/draft/{{ d.id }}">Draft {{ d.id }}</a> — {{ d.created_at }}</li>
+    {% else %}
+      <li>No drafts yet</li>
+    {% endfor %}
+    </ul>
+
+    <p><a href="/">Back</a></p>
+  </body>
+</html>

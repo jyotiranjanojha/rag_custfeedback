@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Draft {{ draft.id }}</title>
+  </head>
+  <body>
+    <h1>Draft {{ draft.id }}</h1>
+    <p>Batch: <a href="/batch/{{ draft.batch_id }}">Batch {{ draft.batch_id }}</a></p>
+
+    <h2>Summary</h2>
+    <p>{{ draft.summary_text }}</p>
+
+    <h2>Evaluation</h2>
+    {% if evaluation %}
+    <ul>
+      <li>Faithfulness: {{ evaluation.faithfulness_score }}</li>
+      <li>Balance: {{ evaluation.balance_score }}</li>
+      <li>Structure: {{ evaluation.structure_score }}</li>
+      <li>Critical penalty: {{ evaluation.critical_penalty }}</li>
+      <li>Overall: {{ evaluation.overall_score }}</li>
+    </ul>
+    {% else %}
+      <p>No evaluation found.</p>
+    {% endif %}
+
+    {% if payload %}
+      <p>Routed to: {{ payload.routed_to }} ({{ payload.tier }})</p>
+    {% endif %}
+
+    <p><a href="/batch/{{ draft.batch_id }}">Back to batch</a></p>
+  </body>
+</html>
